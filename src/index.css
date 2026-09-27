@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Zen Maru Gothic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-pixel {
+    font-family: 'DotGothic16', monospace;
+  }
+}
+
+/* Kairosoft retro game button & card aesthetics */
+.kairo-card {
+  border: 3px solid #451a03;
+  box-shadow: 4px 4px 0px #451a03;
+}
+
+.kairo-card-sm {
+  border: 2px solid #451a03;
+  box-shadow: 2px 2px 0px #451a03;
+}
+
+.kairo-btn {
+  border: 2px solid #451a03;
+  box-shadow: 0 4px 0 #451a03;
+  transition: all 0.1s ease;
+}
+
+.kairo-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #451a03;
+}
+
+.kairo-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #451a03;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+/* Custom scrollbars matching Japanese wooden tea-shop theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #fef3c7;
+}
+::-webkit-scrollbar-thumb {
+  background: #b45309;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #78350f;
+}

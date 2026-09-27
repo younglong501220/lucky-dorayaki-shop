@@ -1,0 +1,6 @@
+{
+  "name": "哆啦A夢的銅鑼燒店物語 · Dorayaki Shop Story",
+  "description": "開羅像素風格《哆啦A夢的銅鑼燒店物語》點心甜品店模擬經營遊戲，攜手大雄與藤子·F·不二雄經典角色研發銅鑼燒、使用秘密道具開創夢幻甜品屋！",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
