@@ -21,7 +21,7 @@ export const RecipeBookModal: React.FC<RecipeBookModalProps> = ({ gameState, onC
             <span className="text-2xl">📖</span>
             <div>
               <h2 className="text-base md:text-lg font-black tracking-wide">
-                點心大圖鑑與藤子·F·不二雄夥伴名冊
+                點心大圖鑑與商店街常客名冊
               </h2>
               <p className="text-xs text-amber-200">
                 收錄研發甜點秘方、經典常客到訪足跡與老鋪經營心得。
@@ -68,7 +68,7 @@ export const RecipeBookModal: React.FC<RecipeBookModalProps> = ({ gameState, onC
             }`}
           >
             <Users size={14} />
-            <span>藤子夥伴名冊 ({Object.values(vips).filter(v => v.visitCount > 0).length}/{Object.keys(vips).length})</span>
+            <span>常客名冊 ({Object.values(vips).filter(v => v.visitCount > 0).length}/{Object.keys(vips).length})</span>
           </button>
 
           <button
@@ -148,7 +148,7 @@ export const RecipeBookModal: React.FC<RecipeBookModalProps> = ({ gameState, onC
             <div className="space-y-3">
               <div className="text-xs text-amber-900 bg-amber-100/60 p-2.5 rounded-xl border border-amber-300">
                 ✨
-                藤子·F·不二雄筆下的經典角色在營業期間會光臨小店！只要常客享用到心儀風味，便會留下高評價與專屬留言。
+                商店街的各路常客在營業期間會光臨小店！只要常客享用到心儀風味，便會留下高評價與專屬留言。
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -219,14 +219,14 @@ export const RecipeBookModal: React.FC<RecipeBookModalProps> = ({ gameState, onC
             <div className="space-y-4 text-xs text-amber-950 leading-relaxed bg-white p-4 rounded-xl border-2 border-amber-950/30">
               <div>
                 <h4 className="font-black text-sm text-amber-900 flex items-center gap-1.5 mb-1">
-                  <span>🥞</span> 開羅經營核心循環：
+                  <span>🥞</span> 經營核心循環：
                 </h4>
                 <ol className="list-decimal list-inside space-y-1 text-amber-900">
                   <li><strong>採購食材</strong>：前往小鎮批發行採購麵粉、十勝紅豆、新鮮草莓等基底材料。</li>
                   <li><strong>研發新品</strong>：在研發室將餅皮與餡料巧妙組合，研發更多高價值的招牌銅鑼燒。</li>
-                  <li><strong>四次元道具</strong>：解鎖放大燈讓甜點價格+30%，任意門直達京都茶莊與22世紀採集珍稀食材。</li>
+                  <li><strong>祖傳廚具</strong>：解鎖膨膨大湯勺讓甜點價格+30%，秘境地圖直達京都茶莊與雲端紀採集珍稀食材。</li>
                   <li><strong>裝潢擴建</strong>：增設榻榻米茶席讓更多客人內用，純銅煎烤台提升烘烤速度。</li>
-                  <li><strong>開店營業</strong>：點擊「開店營業」，迎接空地小夥伴與藤子傳奇貴賓，累積每日營業額與店鋪人氣！</li>
+                  <li><strong>開店營業</strong>：點擊「開店營業」，迎接商店街常客與神秘貴賓，累積每日營業額與店鋪人氣！</li>
                 </ol>
               </div>
 
@@ -235,8 +235,8 @@ export const RecipeBookModal: React.FC<RecipeBookModalProps> = ({ gameState, onC
                   <span>💡</span> 提升利潤與名店技巧：
                 </h4>
                 <p className="text-amber-800">
-                  胖虎喜歡份量大且豪華秋味（如栗子）的甜點；靜香喜愛草莓與地瓜；可羅與小夫喜愛濃茶抹茶；小超人帕門最愛傳統純樸紅豆餡！
-                  根據客人口味上架多元菜單，才能成為名揚22世紀的銅鑼燒老鋪！
+                  五郎哥喜歡份量大且豪華秋味（如栗子）的甜點；小雪喜愛草莓與地瓜；小螺絲與里歐喜愛濃茶抹茶；小超人帕門最愛傳統純樸紅豆餡！
+                  根據客人口味上架多元菜單，才能成為名揚全國的銅鑼燒老鋪！
                 </p>
               </div>
             </div>

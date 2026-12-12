@@ -42,7 +42,7 @@ export interface CharacterVIP {
   id: string;
   name: string;
   title: string;
-  series: string; // e.g., 哆啦A夢, 小超人帕門, 奇天烈大百科, 超能力魔美, 大耳鼠
+  series: string; // e.g., 招福商店街
   favoriteFlavor: FlavorType;
   dialogue: string;
   avatarBg: string;

@@ -17,13 +17,13 @@ export const DaySummaryModal: React.FC<DaySummaryModalProps> = ({ report, onNext
         {/* Newspaper Style Header */}
         <div className="bg-[#e8d5b5] p-4 border-b-4 border-amber-950 text-center relative">
           <div className="text-[10px] text-amber-900 font-bold tracking-widest uppercase">
-            — 每日空地時報 · 點心商業專刊 —
+            — 每日商店街時報 · 點心商業專刊 —
           </div>
           <h2 className="text-xl md:text-2xl font-black text-amber-950 mt-0.5 tracking-tight">
             第 {report.day} 天 營業收支結算報告
           </h2>
           <div className="text-xs text-amber-800 mt-1">
-            哆啦A夢的銅鑼燒店 · 今日打烊大吉！
+            招福銅鑼燒老鋪 · 今日打烊大吉！
           </div>
         </div>
 

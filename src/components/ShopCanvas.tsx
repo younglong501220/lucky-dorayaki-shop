@@ -9,9 +9,9 @@ interface ShopCanvasProps {
 
 export const ShopCanvas: React.FC<ShopCanvasProps> = ({ gameState, onCustomerClick }) => {
   const { isShopOpen, activeCustomers, gadgets, furniture } = gameState;
-  const hasBigLight = gadgets['big_light']?.unlocked;
-  const hasTakeCopter = gadgets['take_copter']?.unlocked;
-  const hasCat = gadgets['beckoning_cat']?.unlocked;
+  const hasBigLight = gadgets['puff_ladle']?.unlocked;
+  const hasTakeCopter = gadgets['delivery_kite']?.unlocked;
+  const hasCat = gadgets['lucky_cat']?.unlocked;
 
   return (
     <div className="relative w-full h-[360px] md:h-[440px] rounded-2xl overflow-hidden border-4 border-amber-950 shadow-2xl bg-amber-100 select-none">
@@ -21,7 +21,7 @@ export const ShopCanvas: React.FC<ShopCanvasProps> = ({ gameState, onCustomerCli
         <div className="absolute top-0 inset-x-0 h-40 bg-[#f7eedd] border-b-4 border-[#5c3a21] flex justify-around px-4">
           <div className="w-16 h-28 border-x-2 border-b-2 border-amber-800/40 bg-white/70 shadow-inner" />
           <div className="w-20 h-28 border-x-2 border-b-2 border-amber-800/40 bg-white/70 shadow-inner relative">
-            {/* Hanging Doraemon & Fujiko scroll */}
+            {/* Hanging scroll */}
             <div className="absolute top-2 inset-x-2 bottom-4 bg-amber-50 border border-amber-300 flex flex-col items-center justify-center text-[10px] text-amber-900 font-bold leading-tight">
               <span>一期</span>
               <span>一會</span>
@@ -60,7 +60,7 @@ export const ShopCanvas: React.FC<ShopCanvasProps> = ({ gameState, onCustomerCli
       {hasTakeCopter && (
         <div className="absolute top-3 right-24 z-20 flex items-center gap-1 bg-amber-50/90 border border-amber-900 px-2 py-0.5 rounded-full text-xs font-bold text-amber-950 shadow animate-bounce">
           <span>🚁</span>
-          <span>竹蜻蜓外送中</span>
+          <span>風箏外送中</span>
         </div>
       )}
 
@@ -102,45 +102,34 @@ export const ShopCanvas: React.FC<ShopCanvasProps> = ({ gameState, onCustomerCli
           )}
         </div>
 
-        {/* Doraemon & Kitchen signs */}
+        {/* Kitchen signs */}
         <div className="flex items-center justify-between text-[11px] text-amber-100 font-bold bg-[#5c3a21] px-2 py-1 rounded border border-amber-950">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-blue-500 border border-white" />
-            <span>主廚 哆啦A夢</span>
+            <span>主廚 小柴</span>
           </div>
           <span className="text-amber-300">{isShopOpen ? '🔥 烘烤中' : '💤 休息'}</span>
         </div>
       </div>
 
-      {/* DORAEMON SPRITE (Behind Kitchen Counter) */}
+      {/* SHIBA CHEF SPRITE (Behind Kitchen Counter) */}
       <div className="absolute top-12 right-20 z-10 flex flex-col items-center">
-        {/* Doraemon Chef Hat */}
-        <div className="w-5 h-4 bg-white border border-slate-400 rounded-t-md mb-[-2px] z-10 flex items-center justify-center text-[7px] font-black text-red-600">
-          鈴
-        </div>
+        {/* Chef hat */}
+        <div className="w-7 h-5 bg-white border border-slate-400 rounded-t-full mb-[-3px] z-10" />
         {/* Head */}
-        <div className="relative w-12 h-12 rounded-full bg-[#0284c7] border-2 border-amber-950 flex flex-col items-center justify-center shadow-md">
-          {/* Eyes */}
-          <div className="flex gap-0.5 mt-[-4px]">
-            <div className="w-3.5 h-4 bg-white rounded-full border border-slate-700 flex items-center justify-center">
-              <div className="w-1 h-1 bg-black rounded-full" />
-            </div>
-            <div className="w-3.5 h-4 bg-white rounded-full border border-slate-700 flex items-center justify-center">
-              <div className="w-1 h-1 bg-black rounded-full" />
-            </div>
+        <div className="relative w-12 h-11 rounded-[45%] bg-[#e0a45a] border-2 border-amber-950 flex flex-col items-center justify-center shadow-md">
+          <div className="absolute -top-2 left-0.5 w-0 h-0 border-l-[6px] border-r-[6px] border-b-[10px] border-l-transparent border-r-transparent border-b-[#e0a45a]" />
+          <div className="absolute -top-2 right-0.5 w-0 h-0 border-l-[6px] border-r-[6px] border-b-[10px] border-l-transparent border-r-transparent border-b-[#e0a45a]" />
+          <div className="flex gap-3 mt-[-2px]">
+            <div className="w-1.5 h-1.5 bg-black rounded-full" />
+            <div className="w-1.5 h-1.5 bg-black rounded-full" />
           </div>
-          {/* Red Nose */}
-          <div className="w-2 h-2 rounded-full bg-red-600 border border-amber-950 mt-[-2px]" />
-          {/* White muzzle & happy mouth */}
-          <div className="w-8 h-4 bg-white rounded-b-full border-t border-slate-300 flex items-center justify-center text-[8px] font-bold text-red-600">
-            {isShopOpen ? '3' : 'u'}
+          <div className="w-7 h-4 bg-[#fff4e0] rounded-b-full flex items-start justify-center">
+            <div className="w-2 h-1.5 bg-black rounded-full mt-0.5" />
           </div>
-          {/* Red collar & gold bell */}
-          <div className="absolute -bottom-1 w-9 h-2 bg-red-600 rounded-full border border-amber-950 flex items-center justify-center">
-            <div className="w-2 h-2 rounded-full bg-yellow-400 border border-amber-950" />
-          </div>
+          {/* Red kerchief */}
+          <div className="absolute -bottom-1 w-8 h-2 bg-red-500 rounded-full border border-amber-950" />
         </div>
-        {/* Doraemon Tool / Spatula */}
         {isShopOpen && (
           <div className="absolute -left-3 top-6 text-sm transform -rotate-45 animate-spin origin-bottom-right">
             🥄
@@ -148,7 +137,7 @@ export const ShopCanvas: React.FC<ShopCanvasProps> = ({ gameState, onCustomerCli
         )}
       </div>
 
-      {/* CASHIER COUNTER WITH NOBITA (Middle-Left) */}
+      {/* CASHIER COUNTER (Middle-Left) */}
       <div className="absolute top-44 left-10 w-44 h-24 bg-[#8c522a] border-4 border-amber-950 rounded-xl shadow-xl z-10 p-2 flex flex-col justify-between">
         <div className="flex items-center justify-between text-xs text-amber-100 font-bold bg-[#5c3a21] px-2 py-1 rounded border border-amber-950">
           <span>結帳台</span>
@@ -160,25 +149,18 @@ export const ShopCanvas: React.FC<ShopCanvasProps> = ({ gameState, onCustomerCli
         </div>
       </div>
 
-      {/* NOBITA SPRITE (Behind Cashier) */}
+      {/* APPRENTICE SPRITE (Behind Cashier) */}
       <div className="absolute top-32 left-24 z-10 flex flex-col items-center">
-        {/* Nobita Head */}
-        <div className="w-9 h-9 rounded-full bg-[#fde047] border-2 border-amber-950 flex flex-col items-center justify-center relative shadow">
-          {/* Hair */}
-          <div className="absolute top-0 inset-x-1 h-3 bg-black rounded-t-full" />
-          {/* Glasses */}
-          <div className="flex gap-0.5 mt-2 z-10">
-            <div className="w-3 h-3 bg-white/90 rounded-full border-2 border-black flex items-center justify-center text-[7px] font-bold">
-              •
-            </div>
-            <div className="w-3 h-3 bg-white/90 rounded-full border-2 border-black flex items-center justify-center text-[7px] font-bold">
-              •
-            </div>
+        <div className="w-9 h-9 rounded-full bg-[#fcd9b6] border-2 border-amber-950 flex flex-col items-center justify-center relative shadow">
+          <div className="absolute top-0 inset-x-0 h-3 bg-[#7c2d12] rounded-t-full" />
+          <div className="absolute top-2 inset-x-0 h-1.5 bg-white border-y border-red-500" />
+          <div className="flex gap-2 mt-3 z-10">
+            <div className="w-1.5 h-1.5 bg-black rounded-full" />
+            <div className="w-1.5 h-1.5 bg-black rounded-full" />
           </div>
         </div>
-        {/* Nobita Yellow Shirt */}
-        <div className="w-8 h-6 bg-yellow-400 border-2 border-amber-950 rounded-t-sm flex items-center justify-center text-[7px] font-bold text-amber-950">
-          大雄
+        <div className="w-8 h-6 bg-emerald-500 border-2 border-amber-950 rounded-t-sm flex items-center justify-center text-[7px] font-bold text-white">
+          阿哲
         </div>
       </div>
 

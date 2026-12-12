@@ -25,10 +25,10 @@ export const ShopUpgradeModal: React.FC<ShopUpgradeModalProps> = ({
             <span className="text-2xl">🔨</span>
             <div>
               <h2 className="text-base md:text-lg font-black tracking-wide">
-                店鋪改裝與工藝設施 (開羅裝潢工務店)
+                店鋪改裝與工藝設施 (商店街裝潢工務店)
               </h2>
               <p className="text-xs text-amber-200">
-                增設雅緻日式茶座、升級純銅煎烤台，打造空地最熱鬧的甜點名所！
+                增設雅緻日式茶座、升級純銅煎烤台，打造商店街最熱鬧的甜點名所！
               </p>
             </div>
           </div>

@@ -5,6 +5,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { GameState, Recipe, CharacterVIP, ActiveCustomer, DayReport } from './types/game';
+import shopBanner from './assets/images/shop_banner.svg';
+import showcaseImg from './assets/images/dorayaki_showcase.jpg';
 import {
   INITIAL_INGREDIENTS,
   INITIAL_RECIPES,
@@ -52,7 +54,7 @@ const createInitialState = (): GameState => {
     money: 680,
     reputation: 15,
     shopLevel: 1,
-    shopName: '哆啦A夢的銅鑼燒店',
+    shopName: '招福銅鑼燒老鋪',
     inventory: initialInventory,
     menu: [...INITIAL_RECIPES],
     gadgets: JSON.parse(JSON.stringify(ALL_GADGETS)),
@@ -74,12 +76,40 @@ const createInitialState = (): GameState => {
   };
 };
 
+// Bring saves from the earlier version up to date (renamed helpers, regulars and texts)
+const LEGACY_IDS: Record<string, string> = {
+  big_light: 'puff_ladle', anywhere_door: 'treasure_map', time_furoshiki: 'fresh_box', take_copter: 'delivery_kite',
+  beckoning_cat: 'lucky_cat', doubler_baibain: 'twin_yeast',
+  nobita: 'atsushi', shizuka: 'yuki', gian: 'goro', suneo: 'leo', perman1: 'captain', kiteretsu: 'inventor',
+  mami: 'magician', chimpui: 'alien', dorami: 'grandma', dora_candy: 'rainbow_candy',
+};
+const LEGACY_TEXT: [string, string][] = [
+  ['哆啦A夢的銅鑼燒店', '招福銅鑼燒老鋪'], ['主廚哆啦A夢', '主廚小柴'], ['哆啦A夢', '小柴主廚'], ['野比大雄', '阿哲'], ['大雄', '阿哲'],
+];
+function migrateSave(saved: GameState): GameState {
+  const remap = <T extends { unlocked?: boolean; visitCount?: number }>(old: Record<string, T> | undefined, fresh: Record<string, T>) => {
+    const out: Record<string, T> = JSON.parse(JSON.stringify(fresh));
+    Object.entries(old || {}).forEach(([key, value]) => {
+      const id = LEGACY_IDS[key] || key;
+      if (out[id]) out[id] = { ...out[id], unlocked: value.unlocked, visitCount: value.visitCount ?? out[id].visitCount };
+    });
+    return out;
+  };
+  let text = JSON.stringify({ ...saved, gadgets: undefined, vips: undefined });
+  LEGACY_TEXT.forEach(([from, to]) => { text = text.split(from).join(to); });
+  Object.entries(LEGACY_IDS).forEach(([from, to]) => { text = text.split(`"${from}"`).join(`"${to}"`); });
+  const migrated = JSON.parse(text) as GameState;
+  migrated.gadgets = remap(saved.gadgets as never, ALL_GADGETS as never);
+  migrated.vips = remap(saved.vips as never, ALL_VIPS as never);
+  return migrated;
+}
+
 export default function App() {
   const [gameState, setGameState] = useState<GameState>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        return JSON.parse(saved);
+        return migrateSave(JSON.parse(saved));
       }
     } catch {
       // Fallback
@@ -142,7 +172,7 @@ export default function App() {
         let latestMsg = prev.lastMessage;
 
         // Random chance to spawn customer if under capacity
-        const hasBeckoningCat = prev.gadgets['beckoning_cat']?.unlocked;
+        const hasBeckoningCat = prev.gadgets['lucky_cat']?.unlocked;
         const maxCapacity = 4 + (prev.furniture['tatami_table']?.level || 1) * 2;
         const spawnChance = hasBeckoningCat ? 0.45 : 0.3;
 
@@ -201,7 +231,7 @@ export default function App() {
             }
             nextCustomers.push(c);
           } else if (c.state === 'waiting_order') {
-            // Doraemon cooks and serves!
+            // The chef cooks and serves!
             if (c.timer > 7) {
               c.state = 'eating';
               c.bubbleEmoji = '😋';
@@ -257,12 +287,12 @@ export default function App() {
         }
 
         // Random Take-copter Delivery Order
-        if (prev.gadgets['take_copter']?.unlocked && Math.random() < 0.08) {
+        if (prev.gadgets['delivery_kite']?.unlocked && Math.random() < 0.08) {
           sound.playCoin();
           const deliveryBonus = Math.floor(Math.random() * 80) + 120;
           newMoney += deliveryBonus;
           newDayReport.totalIncome += deliveryBonus;
-          latestMsg = `🚁 竹蜻蜓完成了一筆外送訂單！獲得 ¥${deliveryBonus} 報酬！`;
+          latestMsg = `🪁 風箏外送隊完成了一筆外送訂單！獲得 ¥${deliveryBonus} 報酬！`;
         }
 
         return {
@@ -300,7 +330,7 @@ export default function App() {
       setGameState((prev) => ({
         ...prev,
         isShopOpen: true,
-        lastMessage: '🔔 銅鑼燒店開始營業囉！香味傳遍了整個空地～',
+        lastMessage: '🔔 銅鑼燒店開始營業囉！香味傳遍了整條商店街～',
       }));
     }
   };
@@ -378,7 +408,7 @@ export default function App() {
           [gadgetId]: { ...gadget, unlocked: true },
         },
         reputation: prev.reputation + 8,
-        lastMessage: `🎉 哆啦A夢掏出了【${gadget.name}】！秘密道具功能已永久生效！`,
+        lastMessage: `🎉 柴犬奶奶傳下了【${gadget.name}】！祖傳廚具功能已永久生效！`,
       };
     });
   };
@@ -446,7 +476,7 @@ export default function App() {
         <div className="relative rounded-2xl overflow-hidden border-4 border-amber-950 shadow-xl bg-amber-900 h-28 md:h-36 flex items-center justify-between px-5 text-white">
           <div className="absolute inset-0 opacity-40 mix-blend-overlay">
             <img
-              src="/src/assets/images/dorayaki_shop_banner_1790506766554.jpg"
+              src={shopBanner}
               alt="Dorayaki Shop Banner"
               className="w-full h-full object-cover"
               referrerPolicy="no-referrer"
@@ -455,17 +485,17 @@ export default function App() {
           <div className="relative z-10 max-w-xl">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-xs bg-red-600 text-white font-bold px-2 py-0.5 rounded-full border border-amber-950 shadow-xs">
-                開羅物語 × 藤子·F·不二雄
+                原創經營物語
               </span>
               <span className="text-xs text-amber-200">
-                ドラえもんのどら焼き屋さん物語
+                招福どら焼き屋さん物語
               </span>
             </div>
             <h2 className="text-xl md:text-2xl font-black tracking-tight text-amber-100">
               {gameState.shopName}
             </h2>
             <p className="text-xs text-amber-200 mt-1 line-clamp-1">
-              採集頂級食材、烘烤香甜銅鑼燒、使用四次元百寶袋，打造空地最受歡迎的日式點心老鋪！
+              採集頂級食材、烘烤香甜銅鑼燒、善用祖傳神奇廚具，打造商店街最受歡迎的日式點心老鋪！
             </p>
           </div>
 
@@ -478,7 +508,7 @@ export default function App() {
             </div>
             <div className="w-12 h-12 rounded-xl border-2 border-amber-950 overflow-hidden bg-white/20 shadow">
               <img
-                src="/src/assets/images/dorayaki_deluxe_showcase_1790506779709.jpg"
+                src={showcaseImg}
                 alt="Wagashi"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
@@ -508,12 +538,12 @@ export default function App() {
               <span>{gameState.lastMessage}</span>
             </div>
             <span className="text-[10px] text-amber-700 hidden sm:inline">
-              開羅甜點物語 · 自動即時存檔中
+              招福甜點物語 · 自動即時存檔中
             </span>
           </div>
         )}
 
-        {/* Bottom Operation Dock (Kairosoft Management Bar) */}
+        {/* Bottom Operation Dock (management bar) */}
         <nav className="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-1">
           {/* 1. Recipe Development */}
           <button
@@ -562,7 +592,7 @@ export default function App() {
             </div>
             <div>
               <div className="text-xs font-black text-amber-950">秘密道具</div>
-              <div className="text-[10px] text-sky-800">四次元百寶袋</div>
+              <div className="text-[10px] text-sky-800">祖傳廚具</div>
             </div>
           </button>
 
@@ -621,7 +651,7 @@ export default function App() {
         {/* Footer info & Reset option */}
         <footer className="pt-6 border-t-2 border-amber-900/20 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-800/80">
           <div>
-            <span>《哆啦A夢的銅鑼燒店物語》致敬開羅遊戲與藤子·F·不二雄經典原作</span>
+            <span>《招福銅鑼燒老鋪物語》原創像素經營遊戲</span>
           </div>
 
           <div className="flex items-center gap-4">

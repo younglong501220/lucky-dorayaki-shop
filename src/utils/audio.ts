@@ -96,7 +96,7 @@ class SoundEngine {
     }
   }
 
-  // Doraemon Secret Gadget Fanfare! ("Da-da-da-daaa!")
+  // Kitchen helper unlock fanfare
   playGadgetFanfare() {
     if (!this.enabled) return;
     try {

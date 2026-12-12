@@ -45,7 +45,7 @@ export const DevelopmentModal: React.FC<DevelopmentModalProps> = ({
   const baseAppeal = Math.min(99, 45 + qualityScore * 6);
   
   // Price calculation
-  const hasBigLight = gadgets['big_light']?.unlocked;
+  const hasBigLight = gadgets['puff_ladle']?.unlocked;
   const rawPrice = Math.round(totalCost * 2.2 + qualityScore * 12);
   const finalPrice = hasBigLight ? Math.round(rawPrice * 1.3) : rawPrice;
 
@@ -80,7 +80,7 @@ export const DevelopmentModal: React.FC<DevelopmentModalProps> = ({
         appeal: baseAppeal,
         soldCount: 0,
         discoveredDay: gameState.day,
-        description: `由主廚哆啦A夢精心研發！揉合${baseItem.name}與${fillingItem.name}，散發誘人香氣。`,
+        description: `由小柴主廚精心研發！揉合${baseItem.name}與${fillingItem.name}，散發誘人香氣。`,
         icon: fillingItem.flavor === '濃郁茶香' ? '🍵' : fillingItem.flavor === '水果清新' ? '🍓' : '🥞',
       };
 
@@ -98,10 +98,10 @@ export const DevelopmentModal: React.FC<DevelopmentModalProps> = ({
             <span className="text-2xl">🍳</span>
             <div>
               <h2 className="text-base md:text-lg font-black tracking-wide">
-                點心研發室 · 哆啦A夢與大雄的秘密廚房
+                點心研發室 · 小柴與阿哲的秘密廚房
               </h2>
               <p className="text-xs text-amber-200">
-                挑選優質餅皮、核心餡料與點綴，研發獨家開羅風味銅鑼燒！
+                挑選優質餅皮、核心餡料與點綴，研發獨家招福風味銅鑼燒！
               </p>
             </div>
           </div>
@@ -342,7 +342,7 @@ export const DevelopmentModal: React.FC<DevelopmentModalProps> = ({
                   {isCooking ? (
                     <>
                       <Flame className="animate-spin" size={18} />
-                      <span>哆啦A夢正在烙烤銅鑼燒中... 滋滋滋！</span>
+                      <span>小柴主廚正在烙烤銅鑼燒中... 滋滋滋！</span>
                     </>
                   ) : !canCraft ? (
                     <span>❌ 所選食材庫存不足，請先去食材行採購</span>

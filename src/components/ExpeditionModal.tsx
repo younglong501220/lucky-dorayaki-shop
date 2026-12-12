@@ -88,10 +88,10 @@ export const ExpeditionModal: React.FC<ExpeditionModalProps> = ({
             <span className="text-2xl">⛰️</span>
             <div>
               <h2 className="text-base md:text-lg font-black tracking-wide">
-                食材產地探險 · 任意門後山大採集
+                食材產地探險 · 秘境地圖大採集
               </h2>
               <p className="text-xs text-emerald-200">
-                派遣大雄與哆啦A夢前往各地秘境，採集罕見頂級食材！
+                派遣阿哲與小柴主廚前往各地秘境，採集罕見頂級食材！
               </p>
             </div>
           </div>
@@ -115,7 +115,7 @@ export const ExpeditionModal: React.FC<ExpeditionModalProps> = ({
                 <span className="text-2xl animate-spin">🧭</span>
                 <div>
                   <div className="text-xs font-black text-emerald-950">
-                    大雄與哆啦A夢正在探險途中...
+                    阿哲與小柴主廚正在探險途中...
                   </div>
                   <div className="text-[11px] text-emerald-800">
                     預計採集倒數：{activeExpedition.remainingSeconds} 秒
@@ -225,7 +225,7 @@ export const ExpeditionModal: React.FC<ExpeditionModalProps> = ({
                     {isLockedByGadget ? (
                       <div className="flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded border border-rose-300">
                         <AlertCircle size={13} />
-                        <span>需要秘密道具【任意門】解鎖</span>
+                        <span>需要祖傳廚具【秘境食材地圖】解鎖</span>
                       </div>
                     ) : (
                       <button

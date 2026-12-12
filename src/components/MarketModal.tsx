@@ -47,7 +47,7 @@ export const MarketModal: React.FC<MarketModalProps> = ({
             <span className="text-2xl">🛒</span>
             <div>
               <h2 className="text-base md:text-lg font-black tracking-wide">
-                小鎮食材批發行 · 大雄媽媽的採購清單
+                小鎮食材批發行 · 阿福奶奶的採購清單
               </h2>
               <p className="text-xs text-amber-200">
                 採購優質麵粉、紅豆餡與新鮮水果，備齊食材才能滿足客人的點單！

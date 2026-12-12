@@ -2,6 +2,7 @@ import React from 'react';
 import { GameState, Gadget } from '../types/game';
 import { X, Sparkles, Check, Lock } from 'lucide-react';
 import { sound } from '../utils/audio';
+import toolsImg from '../assets/images/kitchen_tools.svg';
 
 interface GadgetModalProps {
   gameState: GameState;
@@ -25,10 +26,10 @@ export const GadgetModal: React.FC<GadgetModalProps> = ({
             <span className="text-2xl">🚪</span>
             <div>
               <h2 className="text-base md:text-lg font-black tracking-wide">
-                哆啦A夢的四次元百寶袋 (ひみつ道具)
+                柴犬奶奶的祖傳廚具
               </h2>
               <p className="text-xs text-sky-100">
-                來自22世紀的未來高科技道具，協助銅鑼燒老鋪蓬勃發展！
+                代代相傳的神奇廚房寶貝，協助銅鑼燒老鋪蓬勃發展！
               </p>
             </div>
           </div>
@@ -49,18 +50,18 @@ export const GadgetModal: React.FC<GadgetModalProps> = ({
           <div className="flex items-center gap-4 bg-sky-50 border-2 border-sky-300 rounded-xl p-3">
             <div className="w-16 h-16 rounded-xl overflow-hidden border-2 border-amber-950 shrink-0 bg-white shadow">
               <img
-                src="/src/assets/images/secret_gadgets_icon_1790506790900.jpg"
-                alt="Doraemon Secret Gadgets"
+                src={toolsImg}
+                alt="Kitchen helpers"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
             </div>
             <div className="text-xs text-sky-950">
               <div className="font-black text-sm text-sky-900 mb-0.5">
-                ✨ 百寶袋道具專屬效果
+                ✨ 祖傳廚具專屬效果
               </div>
               <p className="text-sky-800 leading-relaxed">
-                解鎖道具後將即刻生效！放大燈增加甜點份量、任意門帶你直達神秘食材產地、竹蜻蜓開啟空中外送訂單！
+                解鎖廚具後將即刻生效！膨膨大湯勺增加甜點份量、秘境地圖帶你直達神秘食材產地、風箏外送隊開啟空中外送訂單！
               </p>
             </div>
           </div>
@@ -112,7 +113,7 @@ export const GadgetModal: React.FC<GadgetModalProps> = ({
                     {isUnlocked ? (
                       <div className="flex items-center gap-1 text-xs font-black text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-400">
                         <Check size={14} />
-                        <span>百寶袋已收錄</span>
+                        <span>已傳承</span>
                       </div>
                     ) : (
                       <button
