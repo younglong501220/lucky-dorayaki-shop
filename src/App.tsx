@@ -472,8 +472,8 @@ export default function App() {
 
       {/* Main Game Container */}
       <main className="max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 flex-1 space-y-4">
-        {/* Banner with retro Japanese shop illustration */}
-        <div className="relative rounded-2xl overflow-hidden border-4 border-amber-950 shadow-xl bg-amber-900 h-28 md:h-36 flex items-center justify-between px-5 text-white">
+        {/* Banner with retro Japanese shop illustration（手機上隱藏，店名已在頂部列，讓店面與操作鈕直接出現在第一屏） */}
+        <div className="relative rounded-2xl overflow-hidden border-4 border-amber-950 shadow-xl bg-amber-900 h-28 md:h-36 hidden sm:flex items-center justify-between px-5 text-white">
           <div className="absolute inset-0 opacity-40 mix-blend-overlay">
             <img
               src={shopBanner}
