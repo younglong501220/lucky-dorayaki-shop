@@ -6,7 +6,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { GameState, Recipe, CharacterVIP, ActiveCustomer, DayReport } from './types/game';
 import shopBanner from './assets/images/shop_banner.svg';
-import showcaseImg from './assets/images/dorayaki_showcase.jpg';
+import showcaseImg from './assets/images/dorayaki_showcase.webp';
 import {
   INITIAL_INGREDIENTS,
   INITIAL_RECIPES,
