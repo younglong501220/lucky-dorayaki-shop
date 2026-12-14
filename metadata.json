@@ -1,6 +1,0 @@
-{
-  "name": "招福銅鑼燒老鋪物語 · Lucky Dorayaki Shop",
-  "description": "像素風格的原創點心甜品店模擬經營遊戲：和柴犬主廚小柴、店員阿哲一起經營銅鑼燒老鋪，迎接商店街的各路常客研發銅鑼燒、使用秘密道具開創夢幻甜品屋！",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
